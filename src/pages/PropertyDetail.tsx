@@ -123,11 +123,11 @@ export default function PropertyDetail() {
 
       <div className="max-w-6xl mx-auto px-4 py-8 space-y-6">
         {/* Image Carousel */}
-        <div className="bg-gray-200 rounded-lg overflow-hidden h-96 relative group">
+        <div className="bg-gray-200 rounded-lg overflow-hidden h-96 relative group cursor-pointer" onClick={() => setLightboxOpen(true)}>
           <img
             src={currentImage}
             alt={property.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover hover:opacity-90 transition-opacity"
           />
 
           {hasImages && images.length > 1 && (
