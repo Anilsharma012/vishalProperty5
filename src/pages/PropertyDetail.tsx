@@ -278,6 +278,67 @@ export default function PropertyDetail() {
           </div>
         </div>
       </div>
+
+      {/* Image Lightbox Modal */}
+      {lightboxOpen && (
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4">
+          <button
+            onClick={() => setLightboxOpen(false)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors"
+            aria-label="Close lightbox"
+          >
+            <X size={32} />
+          </button>
+
+          <div className="relative w-full max-w-4xl max-h-[90vh] flex items-center justify-center">
+            <img
+              src={currentImage}
+              alt={`${property.title} - Image ${currentImageIndex + 1}`}
+              className="max-w-full max-h-[80vh] object-contain"
+            />
+
+            {hasImages && images.length > 1 && (
+              <>
+                <button
+                  onClick={prevImageLightbox}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 text-white hover:text-gray-300 transition-colors p-2"
+                  aria-label="Previous image"
+                >
+                  <ChevronLeft size={32} />
+                </button>
+                <button
+                  onClick={nextImageLightbox}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 text-white hover:text-gray-300 transition-colors p-2"
+                  aria-label="Next image"
+                >
+                  <ChevronRight size={32} />
+                </button>
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/50 text-white px-4 py-2 rounded-full text-sm">
+                  {currentImageIndex + 1} / {images.length}
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* Thumbnails in lightbox */}
+          {hasImages && images.length > 1 && (
+            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex gap-2 overflow-x-auto max-w-full px-4">
+              {images.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentImageIndex(idx)}
+                  className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition ${
+                    idx === currentImageIndex ? 'border-blue-400' : 'border-gray-600'
+                  }`}
+                  aria-label={`Go to image ${idx + 1}`}
+                >
+                  <img src={img} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
