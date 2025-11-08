@@ -16,11 +16,17 @@ const Footer = () => {
   useEffect(() => {
     const fetchPages = async () => {
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
         const response = await api.getAdminPages();
+        clearTimeout(timeoutId);
+
         const pageList = Array.isArray(response) ? response : response.data || [];
         setPages(pageList);
       } catch (error) {
         console.error("Failed to fetch pages:", error);
+        setPages([]);
       }
     };
 
