@@ -99,12 +99,14 @@ export default function PublicProperties() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <div className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <h1 className="text-3xl font-bold">Properties</h1>
-          <p className="text-gray-600 mt-2">Browse available properties</p>
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <Header />
+      <main className="flex-1">
+      {/* Header Section */}
+      <div className="bg-gradient-to-r from-primary/90 to-primary-dark/90 text-white">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <h1 className="text-3xl font-bold">All Properties</h1>
+          <p className="text-white/90 mt-2">Browse our complete collection of available properties</p>
         </div>
       </div>
 
@@ -152,7 +154,7 @@ export default function PublicProperties() {
       </div>
 
       {/* Properties Grid */}
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 flex-1">
         {isLoading ? (
           <div className="text-center py-12">
             <p className="text-gray-600">Loading properties...</p>
@@ -277,6 +279,9 @@ export default function PublicProperties() {
           </>
         )}
       </div>
+      </main>
+      <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
