@@ -37,6 +37,7 @@ const App = () => (
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/suncity-heights" element={<SuncityHeights />} />
+          <Route path="/page/:slug" element={<DynamicPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
