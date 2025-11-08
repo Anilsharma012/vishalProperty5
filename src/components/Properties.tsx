@@ -247,6 +247,28 @@ const Properties = () => {
           </Button>
         </div>
       </div>
+
+      {/* Image Lightbox */}
+      <Dialog open={selectedImageUrl !== null} onOpenChange={() => setSelectedImageUrl(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-black/95 border-none">
+          <button
+            onClick={() => setSelectedImageUrl(null)}
+            className="absolute top-4 right-4 z-50 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            aria-label="Close image"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          {selectedImageUrl && (
+            <div className="relative w-full h-full flex items-center justify-center">
+              <img
+                src={selectedImageUrl}
+                alt="Property full size"
+                className="max-w-full max-h-[85vh] object-contain"
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };
