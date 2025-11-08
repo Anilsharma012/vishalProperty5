@@ -70,6 +70,7 @@ app.use("/api/pages", pageRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/packages", packageRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/banners", bannerRoutes);
 
 // Health check
 app.get("/api/health", (_req, res) => {
