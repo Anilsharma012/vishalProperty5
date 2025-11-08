@@ -98,7 +98,7 @@ const Index = () => {
                       <SelectValue placeholder="Select type" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Types</SelectItem>
+                      <SelectItem value="all">All Types</SelectItem>
                       <SelectItem value="Apartment">Apartment</SelectItem>
                       <SelectItem value="Plot">Plot</SelectItem>
                       <SelectItem value="Commercial">Commercial</SelectItem>
@@ -113,7 +113,7 @@ const Index = () => {
                       <SelectValue placeholder="Select location" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">All Locations</SelectItem>
+                      <SelectItem value="all">All Locations</SelectItem>
                       <SelectItem value="Rohtak">Rohtak</SelectItem>
                       <SelectItem value="Gurgaon">Gurgaon</SelectItem>
                       <SelectItem value="Delhi">Delhi</SelectItem>
