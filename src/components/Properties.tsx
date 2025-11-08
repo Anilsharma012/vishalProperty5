@@ -85,6 +85,7 @@ const Properties = () => {
   const [selectedCategory, setSelectedCategory] = useState<"all" | "Apartment" | "Plot" | "Commercial">("all");
   const [loading, setLoading] = useState(true);
   const [displayProperties, setDisplayProperties] = useState<Property[]>([]);
+  const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null);
 
   // initial + whenever category changes, fetch from server
   useEffect(() => {
