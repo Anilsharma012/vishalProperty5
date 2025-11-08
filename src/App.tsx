@@ -31,6 +31,7 @@ const App = () => (
           <Route path="/auth" element={<Auth />} />
           <Route path="/dashboard/*" element={<Dashboard />} />
           <Route path="/admin/*" element={<AdminIndex />} />
+          <Route path="/properties" element={<PublicProperties />} />
           <Route path="/properties/:category" element={<PropertyCategory />} />
           <Route path="/property/:id" element={<PropertyDetail />} />
           <Route path="/city/:city" element={<CityProperties />} />
