@@ -14,6 +14,7 @@ import pageRoutes from "./routes/page.routes";
 import transactionRoutes from "./routes/transaction.routes";
 import packageRoutes from "./routes/package.routes";
 import paymentRoutes from "./routes/payment.routes";
+import bannerRoutes from "./routes/banner.routes";
 
 dotenv.config();
 
