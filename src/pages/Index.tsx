@@ -77,8 +77,10 @@ const Index = () => {
       <Header />
       <main>
         {/* Banner Carousel */}
-        <section className="pt-20 px-4 md:px-8 max-w-7xl mx-auto">
-          <BannerCarousel />
+        <section className="pt-20 px-0">
+          <div className="w-full px-4 md:px-8">
+            <BannerCarousel />
+          </div>
         </section>
 
         {/* Search Section */}
