@@ -180,11 +180,11 @@ const Properties = () => {
 
               return (
                 <Card key={property._id || property.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                  <div className="relative h-64 overflow-hidden group">
+                  <div className="relative h-64 overflow-hidden group cursor-pointer" onClick={() => setSelectedImageUrl(imgSrc)}>
                     <img
                       src={imgSrc}
                       alt={property.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 cursor-pointer"
                     />
                     <div className="absolute top-4 right-4">
                       <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
