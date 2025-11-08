@@ -21,7 +21,12 @@ const BannerCarousel = () => {
   useEffect(() => {
     const fetchBanners = async () => {
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 8000);
+
         const response = await api.getBanners();
+        clearTimeout(timeoutId);
+
         const data = Array.isArray(response) ? response : response.data || [];
         setBanners(data.sort((a, b) => a.order - b.order));
       } catch (error) {
