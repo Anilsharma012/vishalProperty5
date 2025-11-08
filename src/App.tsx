@@ -14,6 +14,7 @@ import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
 import Gallery from "./pages/Gallery";
 import SuncityHeights from "./pages/SuncityHeights";
+import DynamicPage from "./pages/DynamicPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/suncity-heights" element={<SuncityHeights />} />
+          <Route path="/page/:slug" element={<DynamicPage />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

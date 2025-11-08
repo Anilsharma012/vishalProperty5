@@ -8,6 +8,7 @@ import Settings from "./Settings";
 import Login from "./Login";
 import Users from "./Users";
 import Pages from "./Pages";
+import Banners from "./Banners";
 import Payments from "./Payments";
 import Packages from "./Packages";
 import Reports from "./Reports";
@@ -36,6 +37,7 @@ const AdminIndex = () => {
           <Route path="leads" element={<Leads />} />
           <Route path="users" element={<Users />} />
           <Route path="pages" element={<Pages />} />
+          <Route path="banners" element={<Banners />} />
           <Route path="payments" element={<Payments />} />
           <Route path="packages" element={<Packages />} />
           <Route path="reports" element={<Reports />} />

@@ -1,8 +1,31 @@
 import { Facebook, Instagram, Youtube, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { api } from "@/services/api";
+
+interface Page {
+  _id: string;
+  slug: string;
+  title: string;
+}
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const [pages, setPages] = useState<Page[]>([]);
+
+  useEffect(() => {
+    const fetchPages = async () => {
+      try {
+        const response = await api.getAdminPages();
+        const pageList = Array.isArray(response) ? response : response.data || [];
+        setPages(pageList);
+      } catch (error) {
+        console.error("Failed to fetch pages:", error);
+      }
+    };
+
+    fetchPages();
+  }, []);
 
   return (
     <footer className="bg-card border-t">
@@ -73,6 +96,13 @@ const Footer = () => {
                   Contact
                 </Link>
               </li>
+              {pages.map((page) => (
+                <li key={page._id}>
+                  <Link to={`/page/${page.slug}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

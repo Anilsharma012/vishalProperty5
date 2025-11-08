@@ -14,6 +14,7 @@ import pageRoutes from "./routes/page.routes";
 import transactionRoutes from "./routes/transaction.routes";
 import packageRoutes from "./routes/package.routes";
 import paymentRoutes from "./routes/payment.routes";
+import bannerRoutes from "./routes/banner.routes";
 
 dotenv.config();
 
@@ -69,6 +70,7 @@ app.use("/api/pages", pageRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/packages", packageRoutes);
 app.use("/api/payments", paymentRoutes);
+app.use("/api/banners", bannerRoutes);
 
 // Health check
 app.get("/api/health", (_req, res) => {

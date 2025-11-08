@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   BarChart3,
   Activity,
+  Image,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -42,6 +43,7 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => {
     { label: "Enquiries", path: "/admin/leads", icon: MessageSquare },
     { label: "Users", path: "/admin/users", icon: Users },
     { label: "Pages", path: "/admin/pages", icon: FileText },
+    { label: "Banners", path: "/admin/banners", icon: Image },
     { label: "Payments", path: "/admin/payments", icon: CreditCard },
     { label: "Packages", path: "/admin/packages", icon: Package },
     { label: "Reports", path: "/admin/reports", icon: BarChart3 },
