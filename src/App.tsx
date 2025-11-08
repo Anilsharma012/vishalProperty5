@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import AdminIndex from "./pages/admin/Index";
 import PropertyCategory from "./pages/PropertyCategory";
 import PropertyDetail from "./pages/PropertyDetail";
+import PublicProperties from "./pages/PublicProperties";
 import CityProperties from "./pages/CityProperties";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
