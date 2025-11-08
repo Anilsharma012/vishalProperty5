@@ -67,8 +67,8 @@ const Index = () => {
 
   const handleSearch = () => {
     const params = new URLSearchParams();
-    if (searchType) params.append("type", searchType);
-    if (searchLocation) params.append("location", searchLocation);
+    if (searchType && searchType !== "all") params.append("type", searchType);
+    if (searchLocation && searchLocation !== "all") params.append("location", searchLocation);
     navigate(`/properties?${params.toString()}`);
   };
 
