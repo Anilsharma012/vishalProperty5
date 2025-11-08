@@ -66,7 +66,7 @@ const BannerCarousel = () => {
   };
 
   return (
-    <section className="relative w-full h-[400px] md:h-[500px] overflow-hidden rounded-lg shadow-lg group">
+    <section className="relative w-full h-[400px] md:h-[500px] overflow-hidden shadow-lg group">
       {/* Banner Image */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105 cursor-pointer"
