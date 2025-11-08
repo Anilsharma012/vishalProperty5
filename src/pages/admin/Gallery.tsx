@@ -186,17 +186,22 @@ const Gallery = () => {
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       placeholder="e.g., exterior, interior, floorplan"
-                      list="categories"
+                      list="categoryList"
                       required
                     />
-                    <datalist id="categories">
+                    <datalist id="categoryList">
+                      <option value="exterior" />
+                      <option value="interior" />
+                      <option value="floorplan" />
+                      <option value="office" />
+                      <option value="other" />
                       {categories.map(cat => (
                         <option key={cat} value={cat} />
                       ))}
                     </datalist>
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Examples: exterior, interior, floorplan, office, other
+                    Quick select: exterior, interior, floorplan, office, or other
                   </p>
                 </div>
 
