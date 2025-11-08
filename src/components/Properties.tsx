@@ -252,6 +252,9 @@ const Properties = () => {
       {/* Image Lightbox */}
       <Dialog open={selectedImageUrl !== null} onOpenChange={() => setSelectedImageUrl(null)}>
         <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-black/95 border-none">
+          <VisuallyHidden>
+            <DialogTitle>Property Image</DialogTitle>
+          </VisuallyHidden>
           <button
             onClick={() => setSelectedImageUrl(null)}
             className="absolute top-4 right-4 z-50 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
