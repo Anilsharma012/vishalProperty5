@@ -96,6 +96,13 @@ const Footer = () => {
                   Contact
                 </Link>
               </li>
+              {pages.map((page) => (
+                <li key={page._id}>
+                  <Link to={`/page/${page.slug}`} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
