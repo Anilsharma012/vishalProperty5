@@ -84,6 +84,14 @@ export default function PropertyDetail() {
     if (hasImages) setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
   };
 
+  const nextImageLightbox = () => {
+    if (hasImages) setCurrentImageIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prevImageLightbox = () => {
+    if (hasImages) setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
