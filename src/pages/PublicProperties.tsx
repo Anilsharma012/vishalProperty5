@@ -6,6 +6,9 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { MessageCircle, Phone, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import type { Property } from '@/types';
 
 const ITEMS_PER_PAGE = 12;
