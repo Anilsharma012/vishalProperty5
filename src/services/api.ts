@@ -319,6 +319,34 @@ class ApiClient {
   async getAdminPackages() {
     return this.request('/packages/admin/all');
   }
+
+  // -------------------- Banners --------------------
+
+  async getBanners() {
+    return this.request('/banners');
+  }
+
+  async getAllBanners() {
+    return this.request('/banners/admin/all');
+  }
+
+  async createBanner(data: any) {
+    return this.request('/banners', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async updateBanner(id: string, data: any) {
+    return this.request(`/banners/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async deleteBanner(id: string) {
+    return this.request(`/banners/${id}`, { method: 'DELETE' });
+  }
 }
 
 export const api = new ApiClient();
