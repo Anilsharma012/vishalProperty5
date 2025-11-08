@@ -8,6 +8,7 @@ import Settings from "./Settings";
 import Login from "./Login";
 import Users from "./Users";
 import Pages from "./Pages";
+import Banners from "./Banners";
 import Payments from "./Payments";
 import Packages from "./Packages";
 import Reports from "./Reports";
