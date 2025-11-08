@@ -98,10 +98,15 @@ const Properties = () => {
     setLoading(true);
     try {
       const qs = new URLSearchParams();
-      if (category !== "all") qs.set("type", category); // backend supports ?type
+      if (category !== "all") qs.set("type", category);
       const url = `/api/properties${qs.toString() ? `?${qs.toString()}` : ""}`;
 
-      const res = await fetch(url);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
+
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const raw = await res.json();
 
@@ -121,7 +126,7 @@ const Properties = () => {
 
       setDisplayProperties((mapped.length ? mapped : fallbackProperties).slice(0, 6));
     } catch (err: any) {
-      console.error(err);
+      console.error("Properties fetch failed:", err.message);
       toast.message("Showing sample properties");
       setDisplayProperties(fallbackProperties.slice(0, 6));
     } finally {
