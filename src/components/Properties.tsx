@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { MapPin, Home, Maximize, IndianRupee } from "lucide-react";
+import { MapPin, Home, Maximize, IndianRupee, X } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { toast } from "sonner";
 
 // Fallback images (optional)
@@ -84,6 +86,7 @@ const Properties = () => {
   const [selectedCategory, setSelectedCategory] = useState<"all" | "Apartment" | "Plot" | "Commercial">("all");
   const [loading, setLoading] = useState(true);
   const [displayProperties, setDisplayProperties] = useState<Property[]>([]);
+  const [selectedImageUrl, setSelectedImageUrl] = useState<string | null>(null);
 
   // initial + whenever category changes, fetch from server
   useEffect(() => {
@@ -95,10 +98,15 @@ const Properties = () => {
     setLoading(true);
     try {
       const qs = new URLSearchParams();
-      if (category !== "all") qs.set("type", category); // backend supports ?type
+      if (category !== "all") qs.set("type", category);
       const url = `/api/properties${qs.toString() ? `?${qs.toString()}` : ""}`;
 
-      const res = await fetch(url);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000); // 8 second timeout
+
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const raw = await res.json();
 
@@ -118,7 +126,7 @@ const Properties = () => {
 
       setDisplayProperties((mapped.length ? mapped : fallbackProperties).slice(0, 6));
     } catch (err: any) {
-      console.error(err);
+      console.error("Properties fetch failed:", err.message);
       toast.message("Showing sample properties");
       setDisplayProperties(fallbackProperties.slice(0, 6));
     } finally {
@@ -178,11 +186,11 @@ const Properties = () => {
 
               return (
                 <Card key={property._id || property.id} className="overflow-hidden hover:shadow-xl transition-shadow duration-300">
-                  <div className="relative h-64 overflow-hidden group">
+                  <div className="relative h-64 overflow-hidden group cursor-pointer" onClick={() => setSelectedImageUrl(imgSrc)}>
                     <img
                       src={imgSrc}
                       alt={property.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 cursor-pointer"
                     />
                     <div className="absolute top-4 right-4">
                       <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
@@ -245,6 +253,31 @@ const Properties = () => {
           </Button>
         </div>
       </div>
+
+      {/* Image Lightbox */}
+      <Dialog open={selectedImageUrl !== null} onOpenChange={() => setSelectedImageUrl(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-black/95 border-none">
+          <VisuallyHidden>
+            <DialogTitle>Property Image</DialogTitle>
+          </VisuallyHidden>
+          <button
+            onClick={() => setSelectedImageUrl(null)}
+            className="absolute top-4 right-4 z-50 text-white hover:bg-white/10 p-2 rounded-full transition-colors"
+            aria-label="Close image"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          {selectedImageUrl && (
+            <div className="relative w-full h-full flex items-center justify-center">
+              <img
+                src={selectedImageUrl}
+                alt="Property full size"
+                className="max-w-full max-h-[85vh] object-contain"
+              />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 };

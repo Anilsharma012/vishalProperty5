@@ -35,14 +35,20 @@ export default function PropertyDetail() {
   useEffect(() => {
     const loadProperty = async () => {
       if (!id) return;
-      
+
       try {
         setIsLoading(true);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+
         const response = await api.getProperty(id);
+        clearTimeout(timeoutId);
+
         setProperty(response.data);
       } catch (error: any) {
-        toast.error('Property not found');
-        navigate('/');
+        console.error('Property fetch error:', error.message);
+        toast.error('Property not found or unable to load');
+        setTimeout(() => navigate('/'), 2000);
       } finally {
         setIsLoading(false);
       }

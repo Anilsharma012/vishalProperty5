@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import AdminIndex from "./pages/admin/Index";
 import PropertyCategory from "./pages/PropertyCategory";
 import PropertyDetail from "./pages/PropertyDetail";
+import PublicProperties from "./pages/PublicProperties";
 import CityProperties from "./pages/CityProperties";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/auth" element={<Auth />} />
           <Route path="/dashboard/*" element={<Dashboard />} />
           <Route path="/admin/*" element={<AdminIndex />} />
+          <Route path="/properties" element={<PublicProperties />} />
           <Route path="/properties/:category" element={<PropertyCategory />} />
           <Route path="/property/:id" element={<PropertyDetail />} />
           <Route path="/city/:city" element={<CityProperties />} />

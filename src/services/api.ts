@@ -347,6 +347,41 @@ class ApiClient {
   async deleteBanner(id: string) {
     return this.request(`/banners/${id}`, { method: 'DELETE' });
   }
+
+  // -------------------- Gallery --------------------
+
+  async getGalleryItems() {
+    return this.request('/gallery');
+  }
+
+  async getAllGalleryItems() {
+    return this.request('/gallery/admin/all');
+  }
+
+  async createGalleryItem(data: any) {
+    return this.request('/gallery', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async updateGalleryItem(id: string, data: any) {
+    return this.request(`/gallery/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+  }
+
+  async deleteGalleryItem(id: string) {
+    return this.request(`/gallery/${id}`, { method: 'DELETE' });
+  }
+
+  async reorderGalleryItems(items: Array<{ _id: string; order: number }>) {
+    return this.request('/gallery/reorder', {
+      method: 'PUT',
+      body: JSON.stringify({ items }),
+    });
+  }
 }
 
 export const api = new ApiClient();
